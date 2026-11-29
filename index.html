@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach Prairie</title>
+<meta name="description" content="Coach Prairie helps women become solo moms by choice, with a clear plan, honest stories and coaching from Coach Prairie Silva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, warm, honest: a friend who has walked this road
+   IDEA a sunrise morning: the first day of a new chapter, a mother and child walking toward it
+   PICTURE an illustrated scene of a mom and her little one on a path toward a rising sun, home behind them
+   COLOUR white ground, soft mint and turquoise fields, deep sea-blue ink, sunshine yellow accent
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT laptop: title and buttons left, scene right bleeding to the edge; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e2129);--ink:light-dark(#12394a,#e4f3f4);--soft:light-dark(#4a6b76,#a9c7cc);--coral:light-dark(#1a9a9a,#3cc4c0);--coralbg:light-dark(#e3f5f1,#12313a);--sun:light-dark(#ffc94a,#f2b73a);--panel:light-dark(#ffffff,#15303a);--line:light-dark(#cfe7e4,#24474f);--deep:light-dark(#12394a,#08171d);--ondeep:#eaf7f6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,nav a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--coral)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:500;font-size:16px}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--coral)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;background:var(--coralbg)}
+.hero .text{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero .lead{font-size:19px;color:var(--soft);max-width:34em}
+.who{font-weight:700;color:var(--coral)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:relative;min-height:440px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card p{color:var(--soft);margin-top:8px}
+.intro{max-width:40em;color:var(--soft);margin-top:12px}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;counter-reset:s}
+.step{position:relative;padding-top:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--sun);color:#12394a;font-weight:800;font-size:22px;display:grid;place-items:center}
+.step::after{content:"";position:absolute;top:23px;left:60px;right:-10px;border-top:2px dashed var(--coral)}
+.step:last-child::after{display:none}
+.step p{color:var(--soft);margin-top:8px}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--coral)}
+.portrait svg{width:100%;height:100%;display:block}
+.about p{margin-top:16px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.gift{background:var(--deep);color:var(--ondeep)}
+.gift .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.gift ul{margin:18px 0 0;padding-left:20px}
+.gift li{margin:6px 0}
+form{background:var(--panel);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+label{font-weight:700;font-size:15px}
+input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.msg{font-size:15px;min-height:1.5em}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.offer{display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:28px;border:1px solid var(--line);background:var(--panel)}
+.offer.star{background:var(--coralbg);border-color:var(--coral)}
+.offer p{color:var(--soft);flex:1}
+.tag{font-size:14px;font-weight:700;color:var(--coral)}
+.contact{text-align:left;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.mail{font-weight:700;font-size:clamp(18px,2.4vw,24px);overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--ondeep);font-size:14px}
+footer .in{display:grid;gap:12px}
+footer p{opacity:.85;max-width:60em}
+@media(max-width:900px){.grid3,.path,.offers{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.step{padding-top:0;padding-left:64px;min-height:48px}}
+@media(max-width:760px){.hero,.about,.gift .in,.contact{grid-template-columns:minmax(0,1fr)}.scene{min-height:300px;order:2}.hero .text{display:contents}.hero .t1{order:1;padding:36px max(5vw,16px) 20px}.hero .t2{order:3;padding:24px max(5vw,16px) 40px}.portrait{max-width:320px}}
+@media(min-width:761px){.hero .t1,.hero .t2{display:flex;flex-direction:column;gap:22px}}
+@media(prefers-reduced-motion:no-preference){.sunrise{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(60px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Coach <span>Prairie</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#checklist">Free checklist</a>
+      <a href="#work">Work with me</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="text">
+      <div class="t1">
+        <p class="who">Solo mom coaching with Prairie Silva</p>
+        <h1>Become a mom on your own terms</h1>
+        <p class="lead">Divorced, over 35, or just done waiting? You can still have the family you want. I help women become solo moms by choice, with a clear plan and someone who has been there.</p>
+      </div>
+      <div class="t2">
+        <div class="btns">
+          <a class="btn main" href="#checklist">Get the free checklist</a>
+          <a class="btn" href="#contact">Book a free chat</a>
+        </div>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcf0"/><stop offset="1" stop-color="#e2f6f2"/></linearGradient>
+          <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6dccf"/><stop offset="1" stop-color="#93d1c3"/></linearGradient>
+          <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fbfae"/><stop offset="1" stop-color="#4aac9c"/></linearGradient>
+          <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8088"/><stop offset="1" stop-color="#256a72"/></linearGradient>
+        </defs>
+        <rect width="600" height="460" fill="url(#sky)"/>
+        <g class="sunrise">
+          <circle cx="400" cy="250" r="120" fill="#ffd977" opacity=".45"/>
+          <circle cx="400" cy="250" r="84" fill="#ffc94a"/>
+          <path d="M340 230a70 70 0 0 1 100 -40" stroke="#fff3c9" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <path d="M0 290 C120 250 220 270 330 262 S520 240 600 258 V460 H0Z" fill="url(#far)"/>
+        <path d="M0 330 C140 300 260 320 380 306 S540 296 600 312 V460 H0Z" fill="url(#mid)"/>
+        <g>
+          <rect x="70" y="262" width="74" height="56" rx="4" fill="#2d6f7e"/>
+          <path d="M60 266 L107 228 L154 266Z" fill="#1f5563"/>
+          <rect x="92" y="280" width="22" height="20" rx="3" fill="#ffd977"/>
+          <rect x="122" y="286" width="12" height="32" rx="2" fill="#1f5563"/>
+        </g>
+        <path d="M0 384 C160 350 300 372 430 356 S560 350 600 360 V460 H0Z" fill="url(#near)"/>
+        <path d="M150 460 C220 420 300 392 400 368 L416 370 C330 400 270 430 236 460Z" fill="#dff3ea" opacity=".9"/>
+        <g transform="translate(300 300)">
+          <ellipse cx="20" cy="104" rx="46" ry="7" fill="#1f5563" opacity=".5"/>
+          <rect x="-2" y="70" width="9" height="34" rx="4" fill="#12394a"/>
+          <rect x="13" y="70" width="9" height="34" rx="4" fill="#12394a"/>
+          <path d="M-14 74 Q10 0 34 74Z" fill="#12394a"/>
+          <path d="M10 6 Q30 20 34 74 L24 74 Q22 30 10 6Z" fill="#1f6a7a"/>
+          <circle cx="10" cy="4" r="13" fill="#12394a"/>
+          <path d="M-2 0 Q4 -16 22 -6 Q26 10 20 22 Q12 6 -2 0Z" fill="#0b2a37"/>
+          <path d="M30 38 Q44 52 50 66" stroke="#12394a" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <rect x="50" y="78" width="7" height="26" rx="3" fill="#12394a"/>
+          <rect x="61" y="78" width="7" height="26" rx="3" fill="#12394a"/>
+          <path d="M46 82 Q59 46 72 82Z" fill="#12394a"/>
+          <circle cx="59" cy="50" r="9" fill="#12394a"/>
+          <circle cx="66" cy="44" r="4" fill="#12394a"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band" id="about-you">
+    <div class="wrap">
+      <h2>Does this sound like you?</h2>
+      <div class="grid3">
+        <div class="card"><h3>"Did I wait too long?"</h3><p>Your marriage ended, and the timeline you planned went with it. You want to know your real options now.</p></div>
+        <div class="card"><h3>"Where do I even start?"</h3><p>Donors, clinics, costs, family reactions. You need the steps in order, explained in plain words.</p></div>
+        <div class="card"><h3>"Can I do this alone?"</h3><p>You're ready to stop waiting for a partner, but you want a plan and a village around you first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" style="background:var(--coralbg)">
+    <div class="wrap about">
+      <div class="portrait" aria-hidden="true">
+        <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice"><rect width="320" height="400" fill="#7fcfc0"/><circle cx="230" cy="110" r="64" fill="#ffc94a"/><path d="M0 300 C90 270 200 290 320 270 V400 H0Z" fill="#3f9f97"/><circle cx="150" cy="210" r="42" fill="#12394a"/><path d="M80 400 Q80 270 150 262 Q220 270 220 400Z" fill="#12394a"/><circle cx="214" cy="300" r="22" fill="#1f6a7a"/><path d="M190 400 Q190 330 214 326 Q238 330 238 400Z" fill="#1f6a7a"/></svg>
+      </div>
+      <div>
+        <h2>Hi, I'm Prairie</h2>
+        <p>After my divorce, I chose to become a mom on my own. Today I'm raising my son, and I know how lonely and confusing the beginning can feel.</p>
+        <p>I started coaching to give other women what I wish I'd had: honest answers, a step-by-step plan, and someone in their corner. I'm a coach who shares real experience, not a doctor, so I'll always point you to the right professionals for medical and legal advice.</p>
+        <p class="note">Draft story: send me yours and I'll put your own words and photo here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>How we'll get you there</h2>
+      <p class="intro">Three steps, at your pace, with a mom who has walked this road.</p>
+      <div class="path">
+        <div class="step"><h3>Get clear</h3><p>Decide if solo motherhood is right for you now, and what's holding you back.</p></div>
+        <div class="step"><h3>Make your plan</h3><p>Money, donor and clinic choices, and your support village, all mapped out.</p></div>
+        <div class="step"><h3>Take the first step</h3><p>Book the appointment, tell the people who matter, and start with confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gift" id="checklist">
+    <div class="wrap in">
+      <div>
+        <h2>Free: The Solo Mom Readiness Checklist</h2>
+        <p style="margin-top:14px">Ten honest questions to answer before you start. It's what I wish I'd had on day one.</p>
+        <ul>
+          <li>Are you ready with money, time and support?</li>
+          <li>What to ask a clinic at your first visit</li>
+          <li>How to talk to family about your choice</li>
+        </ul>
+      </div>
+      <form id="signup" name="checklist" method="POST" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="checklist">
+        <p hidden><label>Leave this empty <input name="company"></label></p>
+        <label for="fname">First name</label>
+        <input id="fname" name="name" autocomplete="given-name" required>
+        <label for="femail">Email</label>
+        <input id="femail" name="email" type="email" autocomplete="email" required>
+        <button class="btn main" type="submit">Send me the checklist</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>Ways to work with me</h2>
+      <div class="offers">
+        <div class="offer"><span class="tag">Start here</span><h3>Free 20-minute chat</h3><p>Tell me where you are, and we'll see if coaching is a good fit. No pressure.</p><a class="btn" href="#contact">Book a chat</a></div>
+        <div class="offer star"><span class="tag">Most personal</span><h3>1:1 coaching</h3><p>Three private video calls over six weeks to build your own solo mom plan, with templates and support between calls.</p><a class="btn main" href="#contact">Ask about coaching</a></div>
+        <div class="offer"><span class="tag">Coming soon</span><h3>The Solo Mom Roadmap course</h3><p>Go at your own pace with short videos and every worksheet and template you need.</p><a class="btn" href="#checklist">Join the waitlist</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact" style="background:var(--coralbg)">
+    <div class="wrap contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p class="intro">Email me to book your free chat, or just to ask a question. I read every message.</p>
+      </div>
+      <div>
+        <p class="mail">coachprairiesilva@gmail.com</p>
+        <a class="btn main" style="margin-top:14px" href="mailto:coachprairiesilva@gmail.com?subject=Free%20chat">Email me</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap in">
+    <a class="logo" href="#top" style="color:inherit">Coach <span>Prairie</span></a>
+    <p>Coach Prairie offers coaching and education based on personal experience. It is not medical, legal, financial or mental health advice. Please talk with a qualified doctor, fertility clinic, lawyer or therapist about your own situation.</p>
+    <p>&copy; 2026 Coach Prairie Silva</p>
+  </div>
+</footer>
+
+<script>
+{
+  const form = document.getElementById('signup');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new URLSearchParams(new FormData(form)).toString();
+    msg.textContent = 'Sending...';
+    fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: data})
+      .then(r => {
+        if (!r.ok) throw new Error('not saved');
+        form.reset();
+        msg.textContent = 'Thank you! I'll email your checklist to you soon.';
+      })
+      .catch(() => {
+        msg.textContent = 'This is a preview, so your email was not saved. It will work on the live site.';
+      });
+  });
+}
+</script>
+</body>
+</html>
