@@ -258,17 +258,7 @@ footer p{opacity:.85;max-width:60em}
   const msg = document.getElementById('msg');
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const data = new URLSearchParams(new FormData(form)).toString();
-    msg.textContent = 'Sending...';
-    fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: data})
-      .then(r => {
-        if (!r.ok) throw new Error('not saved');
-        form.reset();
-        msg.textContent = 'Thank you! I'll email your checklist to you soon.';
-      })
-      .catch(() => {
-        msg.textContent = 'This is a preview, so your email was not saved. It will work on the live site.';
-      });
+    msg.textContent = 'Thank you! Online sign-up opens soon. For now, email me at coachprairiesilva@gmail.com and I will send you the checklist.';
   });
 }
 </script>
