@@ -206,13 +206,12 @@ footer p{opacity:.85;max-width:60em}
           <li>How to talk to family about your choice</li>
         </ul>
       </div>
-      <form id="signup" name="checklist" method="POST" data-netlify="true" netlify-honeypot="company">
-        <input type="hidden" name="form-name" value="checklist">
-        <p hidden><label>Leave this empty <input name="company"></label></p>
+      <form id="signup" name="checklist" method="POST" action="https://app.kit.com/forms/10262203/subscriptions">
+        <p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
         <label for="fname">First name</label>
-        <input id="fname" name="name" autocomplete="given-name" required>
+        <input id="fname" name="fields[first_name]" autocomplete="given-name" required>
         <label for="femail">Email</label>
-        <input id="femail" name="email" type="email" autocomplete="email" required>
+        <input id="femail" name="email_address" type="email" autocomplete="email" required>
         <button class="btn main" type="submit">Send me the checklist</button>
         <p class="msg" id="msg" role="status"></p>
       </form>
@@ -256,9 +255,24 @@ footer p{opacity:.85;max-width:60em}
 {
   const form = document.getElementById('signup');
   const msg = document.getElementById('msg');
-  form.addEventListener('submit', e => {
+  const btn = form.querySelector('button');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    msg.textContent = 'Thank you! Online sign-up opens soon. For now, email me at coachprairiesilva@gmail.com and I will send you the checklist.';
+    if (form.company.value) return; // spam bot filled the hidden box
+    btn.disabled = true;
+    msg.textContent = 'Sending...';
+    const data = new URLSearchParams();
+    data.append('fields[first_name]', form.elements['fields[first_name]'].value.trim());
+    data.append('email_address', form.elements['email_address'].value.trim());
+    try {
+      await fetch(form.action, { method: 'POST', mode: 'no-cors', body: data });
+      form.reset();
+      msg.textContent = 'Thank you! Check your inbox (and your spam folder) for an email from me in the next few minutes.';
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please try again, or email me at coachprairiesilva@gmail.com.';
+    } finally {
+      btn.disabled = false;
+    }
   });
 }
 </script>
